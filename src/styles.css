@@ -1575,9 +1575,24 @@ a {
     padding-top: 0;
     padding-left: 4.1rem;
   }
+  .ach-pin-container {
+    min-height: 100svh;
+    padding: 5.25rem 0 3rem;
+  }
+  .ach-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+  }
   .ach-track-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
+    padding-inline: 1rem;
+  }
+  .ach-card {
+    width: calc(100vw - 3rem);
+    min-height: 265px;
+    padding: 1.9rem 1.6rem;
   }
   .hero-scroll-cue {
     display: none;

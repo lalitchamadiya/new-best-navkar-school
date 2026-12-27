@@ -406,24 +406,26 @@ function initAnimations() {
     });
   });
 
-  // Pinned Horizontal Achievements Scroll (desktop only!)
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 861px)', () => {
-    const track = document.getElementById('ach-track');
-    const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth + 160);
+  // Pinned Horizontal Achievements Scroll (desktop, tablet & mobile!)
+  const track = document.getElementById('ach-track');
+  const wrap = document.querySelector('.ach-track-wrap');
+  const getScrollAmount = () => {
+    const pad = parseFloat(getComputedStyle(wrap).paddingLeft) || 24;
+    return Math.max(0, track.scrollWidth - wrap.clientWidth + pad * 2);
+  };
 
-    gsap.to(track, {
-      x: () => -getScrollAmount(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.achievements-section',
-        start: 'top top',
-        end: () => `+=${getScrollAmount()}`,
-        pin: '.ach-pin-container',
-        scrub: 0.7,
-        invalidateOnRefresh: true
-      }
-    });
+  gsap.to(track, {
+    x: () => -getScrollAmount(),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.achievements-section',
+      start: 'top top',
+      end: () => `+=${Math.max(400, getScrollAmount())}`,
+      pin: '.ach-pin-container',
+      scrub: 0.6,
+      anticipatePin: 1,
+      invalidateOnRefresh: true
+    }
   });
 
   // Scroll-drawn timeline line for Admissions steps
